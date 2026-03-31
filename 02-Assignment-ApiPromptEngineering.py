@@ -1,7 +1,25 @@
-import openai
+import requests
 
-# Set your API key
-openai.api_key = "YOUR_API_KEY"
+DIAL_API_KEY = "YOUR_DIAL_API_KEY"
+DIAL_URL = "YOUR_DIAL_ENDPOINT"
+MODEL = "YOUR_MODEL_NAME"
+
+
+def call_llm(prompt):
+    headers = {
+        "Authorization": f"Bearer {DIAL_API_KEY}",
+        "Content-Type": "application/json"
+    }
+
+    data = {
+        "model": MODEL,
+        "messages": [
+            {"role": "user", "content": prompt}
+        ]
+    }
+
+    response = requests.post(DIAL_URL, headers=headers, json=data)
+    return response.json()
 
 
 def call_llm(prompt):
